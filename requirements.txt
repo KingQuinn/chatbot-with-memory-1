@@ -1,0 +1,8 @@
+fastapi
+uvicorn[standard]
+mem0ai
+qdrant-client
+openai
+python-dotenv
+pydantic-settings
+httpx
