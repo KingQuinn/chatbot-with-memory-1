@@ -147,6 +147,9 @@ activemq-data/
 # SageMath parsed files
 *.sage.py
 
+#qdrant
+
+
 # Environments
 .env
 .envrc
@@ -216,3 +219,7 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# Qdrant local storage (runtime data, not source)
+qdrant_data/
+qdrant_storage/
