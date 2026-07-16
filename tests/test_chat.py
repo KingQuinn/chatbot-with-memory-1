@@ -3,8 +3,8 @@ from unittest.mock import patch
 
 def test_chat_returns_reply(client):
     with patch("app.main.generate_reply", return_value="Hi there!") as mock_generate, \
-         patch("app.main.recall", return_value="") as mock_recall, \
-         patch("app.main.remember") as mock_remember:
+        patch("app.main.recall", return_value="") as mock_recall, \
+        patch("app.main.remember") as mock_remember:
 
         response = client.post(
             "/chat",

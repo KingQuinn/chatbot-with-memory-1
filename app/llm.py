@@ -1,20 +1,20 @@
-from functools import lru_cache
-from openai import OpenAI
+import requests
+
 from app.config import get_settings
 
 
-@lru_cache
-def get_openai_client() -> OpenAI:
-    return OpenAI(api_key=get_settings().openai_api_key.get_secret_value())
-
-
 def generate_reply(system_prompt: str, user_message: str) -> str:
-    client = get_openai_client()
-    response = client.chat.completions.create(
-        model="gpt-4o-mini",
-        messages=[
-            {"role": "system", "content": system_prompt},
-            {"role": "user", "content": user_message},
-        ],
+    settings = get_settings()
+    response = requests.post(
+        f"{settings.ollama_base_url}/api/chat",
+        json={
+            "model": settings.ollama_llm_model,
+            "messages": [
+                {"role": "system", "content": system_prompt},
+                {"role": "user", "content": user_message},
+            ],
+            "stream": False,
+        },
     )
-    return response.choices[0].message.content
+    response.raise_for_status()
+    return response.json()["message"]["content"]
