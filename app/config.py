@@ -1,5 +1,4 @@
 from functools import lru_cache
-
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 
@@ -12,7 +11,7 @@ class Settings(BaseSettings):
     ollama_llm_model: str = "llama3.1"
     ollama_embed_model: str = "nomic-embed-text"
 
-    model_config = SettingsConfigDict(env_file=".env", env_file_encoding="utf-8")
+    #model_config = SettingsConfigDict(env_file=".env", env_file_encoding="utf-8")
 
     @property
     def mem0_config(self) -> dict:
