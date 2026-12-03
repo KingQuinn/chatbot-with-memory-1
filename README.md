@@ -4,7 +4,7 @@ A simple Python agent with long-term memory using `mem0`, configured to use a lo
 
 ## Overview
 
-This project is a small memory-enabled agent built around a simple single-file app for the MVP:
+This project is a small memory-enabled agent built around a simple single-file app:
 
 - `main.py`: holds the FastAPI app, config, schemas, prompts, and core agent flow
 - `mem0`: the memory layer your app talks to for storing and retrieving long-term memory
@@ -85,77 +85,3 @@ Each user request follows this sequence:
 8. After the turn, `mem0` evaluates whether any durable information should be stored.
 9. New memory is written through `mem0`, which stores it in `Qdrant` with useful metadata.
 
-## Storage Path
-
-For long-term memory, the storage flow is:
-
-```text
-App -> mem0 -> Qdrant (in Docker)
-```
-
-This means:
-
-- your application code should mainly call `mem0`
-- `mem0` handles memory logic and vector-store interaction
-- `Qdrant` is the underlying storage and retrieval engine
-- Docker is just how `Qdrant` is run locally
-
-## Short-Term vs Long-Term Context
-
-This project treats context in two different ways:
-
-### Short-Term Context
-
-Recent chat messages used to answer the current turn.
-
-### Long-Term Memory
-
-Stable information that may matter across future conversations, such as:
-
-- user preferences
-- recurring projects
-- long-term goals
-- personal working style
-- durable constraints
-
-This separation helps prevent memory pollution and keeps retrieval focused.
-
-## Design Principles
-
-- Keep the MVP small and debuggable
-- Do not store every message as memory
-- Keep raw chat history separate from vector memory
-- Prefer explicit memory retrieval over hidden state
-- Make every part easy to swap later
-
-## Suggested MVP Scope
-
-A good first version should support:
-
-- one user
-- one `/chat` endpoint
-- `mem0` for memory retrieval and writes
-- local `Qdrant` via Docker as the vector store backend
-- short-term chat history
-- prompt-based response generation
-
-## Planned File Structure
-
-```text
-app/
-  main.py
-
-tests/
-docker-compose.yml
-requirements.txt
-prompts.md
-README.md
-```
-
-## Next Steps
-
-- run `Qdrant` locally in Docker
-- configure `mem0` to use the local vector store
-- implement a minimal `/chat` route in `app/main.py`
-- add recent chat history handling
-- test memory retrieval and memory write-back with a few manual conversations
